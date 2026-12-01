@@ -4,25 +4,22 @@ import { useState, useEffect } from 'react'
 // import viteLogo from './assets/vite.svg'
 import './App.css'
 import axios from 'axios'
-import ShowGames from '../components/showGames.jsx';
-import useSteamApi from '../hooks/useSteamAPI.jsx';
+import ShowGames from './components/ShowGames.jsx';
+import useSteamAPI from './hooks/useSteamAPI.jsx';
 
 function App() {
   const [count, setCount] = useState(0);
   const [selectPerfil, setSelectPerfil] = useState(0);
-  const [arrayJogos, setArrayJogos] = useState([])
   
-  useEffect(
-    () => {
-      async function carregarImagem() {
-        const imageLink = await useSteamApi('108600')
-        if(imageLink) {
-        setArrayJogos((anterior) => {if(arrayJogos.includes(imageLink)) {return anterior} else { return [...anterior, imageLink]}})
-      }
-      }
-      carregarImagem()
-    }, []
-  );
+  const [loading, setLoading] = useState(false);
+
+  // https://steamcdn-a.akamaihd.net/steam/apps/${id}/header.jpg
+  
+  // useEffect(
+  //   () => {
+     
+  //   }, []
+  // );
 
   return (
     <>
@@ -89,9 +86,11 @@ function App() {
 				<input type="password" id="senhaLoginInput" placeholder="Digite sua senha"></input>
 				<button type="button" id="buttonHtmlLoginContinuar" onClick="verificarLogin()">Continuar</button>
         </>
-      ) : (
-        <ShowGames link={arrayJogos} />
-
+      )
+       : (
+        <>
+        <ShowGames />
+        </>
       )
       
     }

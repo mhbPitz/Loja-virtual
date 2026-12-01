@@ -1,0 +1,67 @@
+import React, {useState, useEffect} from 'react'
+
+export default function useSteamAPI() {
+  const [arrayJogos, setArrayJogos] = useState(JSON.parse(localStorage.getItem('arrayJogosLC')) || [
+  { id: 108600, nome: "Project Zomboid", tipo: "sobrevivencia", preco: 60.00, quantidade: 3 },
+  { id: 264710, nome: "Subnautica", tipo: "sobrevivencia", preco: 89.00, quantidade: 1 },
+  { id: 1326470, nome: "Sons of the Forest", tipo: "sobrevivencia", preco: 89.00, quantidade: 2 },
+  { id: 322330, nome: "Don't Starve Together", tipo: "sobrevivencia", preco: 28.00, quantidade: 4 },
+  { id: 221100, nome: "DayZ", tipo: "sobrevivencia", preco: 150.00, quantidade: 1 },
+  { id: 2399830, nome: "ARK: Survival Ascended", tipo: "sobrevivencia", preco: 220.00, quantidade: 1 },
+  { id: 1145360, nome: "Hades", tipo: "rogueLike", preco: 74.00, quantidade: 1 },
+  { id: 250900, nome: "The Binding of Isaac: Rebirth", tipo: "rogueLike", preco: 50.00, quantidade: 1 },
+  { id: 588650, nome: "Dead Cells", tipo: "rogueLike", preco: 47.00, quantidade: 2 },
+  { id: 646570, nome: "Slay the Spire", tipo: "rogueLike", preco: 47.00, quantidade: 1 },
+  { id: 632360, nome: "Risk of Rain 2", tipo: "rogueLike", preco: 60.00, quantidade: 1 },
+  { id: 311690, nome: "Enter the Gungeon", tipo: "rogueLike", preco: 47.00, quantidade: 3 },
+  { id: 1086940, nome: "Baldur's Gate 3", tipo: "rpg", preco: 200.00, quantidade: 1 },
+  { id: 292030, nome: "The Witcher 3: Wild Hunt", tipo: "rpg", preco: 130.00, quantidade: 1 },
+  { id: 1245620, nome: "Elden Ring", tipo: "rpg", preco: 230.00, quantidade: 1 },
+  { id: 1091500, nome: "Cyberpunk 2077", tipo: "rpg", preco: 200.00, quantidade: 2 },
+  { id: 489830, nome: "The Elder Scrolls V: Skyrim", tipo: "rpg", preco: 149.00, quantidade: 1 },
+  { id: 1687950, nome: "Persona 5 Royal", tipo: "rpg", preco: 250.00, quantidade: 1 },
+  { id: 730, nome: "Counter-Strike 2 (VIP)", tipo: "fps", preco: 32.00, quantidade: 5 },
+  { id: 440, nome: "Team Fortress 2 (GunMaster package)", tipo: "fps", preco: 24.00, quantidade: 1 },
+  { id: 2357570, nome: "Overwatch 2 Ultimate Edition", tipo: "fps", preco: 47.00, quantidade: 1 },
+  { id: 359550, nome: "Tom Clancy's Rainbow Six Siege", tipo: "fps", preco: 60.00, quantidade: 2 },
+  { id: 782330, nome: "DOOM Eternal", tipo: "fps", preco: 149.00, quantidade: 1 },
+  { id: 1517290, nome: "Battlefield 2042", tipo: "fps", preco: 250.00, quantidade: 1 },
+  { id: 526870, nome: "Satisfactory", tipo: "construcao", preco: 105.00, quantidade: 2 },
+  { id: 105600, nome: "Terraria", tipo: "construcao", preco: 33.00, quantidade: 4 },
+  { id: 255710, nome: "Cities: Skylines", tipo: "construcao", preco: 150.00, quantidade: 1 },
+  { id: 252490, nome: "Rust", tipo: "construcao", preco: 105.00, quantidade: 3 },
+  { id: 427520, nome: "Factorio", tipo: "construcao", preco: 100.00, quantidade: 1 },
+  { id: 892970, nome: "Valheim", tipo: "construcao", preco: 40.00, quantidade: 5 }
+]);
+const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
+
+const addToCart = (game) => {
+const alreadyIncluded = cart.some((item) => item.id === game.id);
+if(!alreadyIncluded) {
+  const updatedCart = [...cart, game]
+  setCart(updatedCart);
+  localStorage.setItem('cart', JSON.stringify(updatedCart))
+} else {
+  return (alert(`O jogo já foi adicionado ao carrinho`))
+}
+}
+
+const createCard = () => {
+  const cards = []
+  for(let i = arrayJogos.length - 1; i >= 0; i--){
+    cards.push(
+    <div key={arrayJogos[i].id} id={arrayJogos[i].id}>
+    <h3>{arrayJogos[i].nome}</h3>
+    <p>{arrayJogos[i].preco.toFixed(2)}</p>
+    <img src={`https://steamcdn-a.akamaihd.net/steam/apps/${arrayJogos[i].id}/header.jpg`} alt={`banner of the game ${arrayJogos[i].nome}`} />
+    <button type='button' onClick={() => addToCart(arrayJogos[i])}>Adicionar ao carrinho</button>
+    </div>
+    )
+  }
+  return cards
+}
+
+
+
+return {createCard, addToCart}
+}
