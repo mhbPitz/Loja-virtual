@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import ShowCart from '../components/ShowCart';
-import ShowGames from '../components/ShowGames';
+import ShowCart from '../components/ShowCart.jsx';
+import ShowGames from '../components/ShowGames.jsx';
+import SelectProfile from '../components/SelectProfile.jsx'
 
 export default function PageMain() {
-    const [selectPerfil, setSelectPerfil] = useState(0);
+    const [selectPerfil, setSelectPerfil] = useState(null)
     return (
         <>
         <header>
@@ -12,11 +13,7 @@ export default function PageMain() {
 
 
       {/* PERFIL DO USUÁRIO */}
-      <select name="" id="" value={selectPerfil} onChange={(e) => setSelectPerfil(e.target.value)}>
-          <option value="0">nome_usuario</option>
-          <option value="1">cadastro</option>
-          <option value="2">login</option>
-        </select>
+      <SelectProfile />
 
       <nav>
         {/* FILTRO DE PESQUISA -- GÊNERO DOS JOGOS */}
