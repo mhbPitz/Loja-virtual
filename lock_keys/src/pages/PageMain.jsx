@@ -2,6 +2,12 @@ import React, { useState, useEffect } from 'react'
 import ShowCart from '../components/ShowCart.jsx';
 import ShowGames from '../components/ShowGames.jsx';
 import SelectProfile from '../components/SelectProfile.jsx'
+import SelectGenre from '../components/SelectGenre.jsx';
+import SelectPrice from '../components/SelectPrice.jsx';
+import InputSearch from '../components/InputSearch.jsx';
+import OptionUser from '../components/OptionUser.jsx';
+import OptionLogin from '../components/OptionLogin.jsx';
+import OptionRegister from '../components/OptionRegister.jsx';
 
 export default function PageMain() {
     const [selectPerfil, setSelectPerfil] = useState(null)
@@ -12,68 +18,33 @@ export default function PageMain() {
       <h1>Lock Keys</h1>
 
 
-      {/* PERFIL DO USUÁRIO */}
-      <SelectProfile />
+      {/* GERENCIAR PERFIL DO USUÁRIO */}
+      <SelectProfile selectPerfil={selectPerfil} setSelectPerfil={setSelectPerfil} />
 
       <nav>
-        {/* FILTRO DE PESQUISA -- GÊNERO DOS JOGOS */}
-        <select name="" id="" onChange="">
-          <option value="0">Filtrar Gênero</option>
-          <option value="1">Sobrevivência</option>
-          <option value="2">Rogue Like</option>
-          <option value="3">RPG</option>
-          <option value="4">FPS</option>
-          <option value="5">Construção</option>
-        </select>
+        {/* FILTRAR O GÊNERO DOS JOGOS */}
+        <SelectGenre />
 
-        {/* FILTRO DE PESQUISA -- PREÇO DOS JOGOS */}
-        <select name="" id="" onChange="">
-            <option value="0">Filtrar por preço</option>
-            <option value="1">Até R$100</option>
-            <option value="2">Até R$50</option>
-            <option value="3">Até R$30</option>
-        </select>
+        {/* FILTRAR O PREÇO DOS JOGOS */}
+        <SelectPrice />
 
         {/* BARRA DE PESQUISA */}
-        <input type="search" onChange="" placeholder="Pesquise um jogo"></input>
+        <InputSearch />
         
         {/* BOTÃO DE CARRINHO */}
         <ShowCart />
       </nav>
+
     </header>
     
     <section>
       {selectPerfil == 1 ? (
-        <>
-        {/* BOTÃO DE VOLTAR -- RETORNA A PÁGINA PRO ESTADO SEM FILTRO DE PERFIL, OU SEJA, VITRINE */}
-        <button type="button" id="buttonCadastroVoltar" onClick={() => setSelectPerfil(0)}>X</button>
-
-        <h1 id="h1TituloCadastro">Cadastro</h1>
-				<h5 className="h5Cadastro">Nome</h5><input type="text" className="inputCadastro" id="nomeHtmlCadastro" placeholder="João Silva"></input>
-				<h5 className="h5Cadastro">Email</h5><input type="text" className="inputCadastro" id="emailHtmlCadastro" placeholder="exemplo@gmail.com"></input>
-				<h5 className="h5Cadastro">Telefone</h5><input type="text" className="inputCadastro" id="telefoneHtmlCadastro" placeholder="(00) 00000-0000"></input>
-				<h5 className="h5Cadastro">Senha</h5><input type="password" className="inputCadastro"id="senhaHtmlCadastro" placeholder="Mínimo 11 caracteres"></input>
-				<h5 className="h5Cadastro">Repetir senha</h5><input type="password" className="inputCadastro" id="senhaRepetidaHtmlCadastro" placeholder="Repita a senha"></input>
-				<button type="button" id="buttonHtmlCadastroContinuar" onClick="">Continuar</button>
-			</>
+        <OptionRegister setSelectPerfil={setSelectPerfil} selectPerfil={selectPerfil} />
       ) : selectPerfil == 2 ? (
-        <>
-        {/* BOTÃO DE VOLTAR -- RETORNA A PÁGINA PRO ESTADO SEM FILTRO DE PERFIL, OU SEJA, VITRINE */}
-        <button type="button" id="buttonHtmlLoginVoltar" onClick={() => setSelectPerfil(0)}>X</button>
-
-				<h1 id="login-h1">Log in</h1>
-				<h5 id="loginH5Email">Email</h5>
-				<input type="text" id="emailHtmlLogin" placeholder="Digite seu email"></input>
-				<h5 id="loginH5Senha">Senha</h5>
-				<input type="password" id="senhaLoginInput" placeholder="Digite sua senha"></input>
-				<button type="button" id="buttonHtmlLoginContinuar" onClick="verificarLogin()">Continuar</button>
-        </>
+       <OptionLogin setSelectPerfil={setSelectPerfil} selectPerfil={selectPerfil} />
       )
        : (
-        <>
-        <ShowGames />
-        <ShowCart />
-        </>
+        <OptionUser />
       )
       
     }
