@@ -13,7 +13,8 @@ export default function useRegister() {
     
 	
 		function gravarCadastro(){
-			let nomeJs = document.getElementById('nomeHtmlCadastro').value.replace(/\s+/g, ' ').trim().toLowerCase()
+			//Torna válido o valor de nome
+			let nomeJs = name.replace(/\s+/g, ' ').trim().toLowerCase()
 			let nomeJsTemporario = nomeJs.split(' ')
 			let nomeJsTemporario2 = []
 			for(let i = 0; i < nomeJsTemporario.length; i++){
@@ -30,46 +31,46 @@ export default function useRegister() {
 					return
 				}
 
-			//Email
-			emailJs = document.getElementById('emailHtmlCadastro').value.toLowerCase()
+			//Valida o email para identificação do cliente
+			let emailJs = email.toLowerCase()
 			if(emailJs.length > 10
 				&& emailJs.endsWith('@gmail.com')
 				&& !/[^a-zA-Z0-9@#$%!_.=+-]+/g.test(emailJs)) {
 
 				} else {
 					alert('Ocorreu um erro de digitação no seu email.')
-					document.getElementById('emailHtmlCadastro').value = ''
+					setEmail('')
 					return
 				}
 
-			//Telefone
-			telefoneJs = document.getElementById('telefoneHtmlCadastro').value.replaceAll(/[\s()-]+/g, "")
+			//Telefone para contato
+			let telefoneJs = phone.replaceAll(/[\s()-]+/g, "")
 			if(telefoneJs.length == 11
 				&& !/[^0-9]+/g.test(telefoneJs)){
 					
 				} else {
 					alert('Ocorreu um erro de digitação no seu telefone.')
-					document.getElementById('telefoneHtmlCadastro').value = ''
+					setPhone('')
 					return
 				}
 
-				//Senha
-			senhaJs = document.getElementById('senhaHtmlCadastro').value
+				//Primeira ocorrência de senha
+			let senhaJs = password
 			if(senhaJs.length >= 11){
 
 				} else {
 					alert('Ocorreu um erro de digitação na sua senha.')
-					document.getElementById('senhaHtmlCadastro').value = ''
+					setPhone('')
 					return
 				}
 
-				//Senha repetida
-				senhaRepetidaJs = document.getElementById('senhaRepetidaHtmlCadastro').value
+				//A repetição da mesma senha no sistema é necessária para a criação da conta, pois garante que o usuário não digite ela errado na criação da conta e não consiga acessar ela depois
+				let senhaRepetidaJs = repeatedPassword
 				if(senhaJs == senhaRepetidaJs){
 
 				} else {
 					alert('As senhas não coincidem.')
-					document.getElementById('senhaRepetidaHtmlCadastro').value = ''
+					setRepeatedPassword('')
 					return
 				}
 
@@ -81,20 +82,23 @@ export default function useRegister() {
 			}
 			
 
-			usuariosJsLista = JSON.parse(localStorage.getItem('usuariosLS')) || []
-
-			usuariosJsLista.push(conjuntoInformacoes)
-			localStorage.setItem('usuariosLS', JSON.stringify(usuariosJsLista))
-			let nomeTemporario = nomeJs
+			let usuariosJsLista = JSON.parse(localStorage.getItem('usuariosLS')) || []
+			if(!usuariosJsLista.some(usuariosJsLista => usuariosJsLista.email === conjuntoInformacoes.email)) {
+				usuariosJsLista.push(conjuntoInformacoes)
+				localStorage.setItem('usuariosLS', JSON.stringify(usuariosJsLista))
+				nomeTemporario = nomeJs
+				alert(`Bem vindo ${nome}!`)
+			} else {
+				alert(`Esse usuário já existe no sistema`)
+			}
 			limpaCadastro()
-			alert(`Bem vindo ${nomeTemporario}!`)
 		}
 		function limpaCadastro(){
-			document.getElementById('nomeHtmlCadastro').value = ''
-			document.getElementById('emailHtmlCadastro').value = ''
-			document.getElementById('telefoneHtmlCadastro').value = ''
-			document.getElementById('senhaHtmlCadastro').value = ''
-			document.getElementById('senhaRepetidaHtmlCadastro').value = ''
+			setName('')
+			setEmail('')
+			setPhone('')
+			setPassword('')
+			setRepeatedPassword('')
 		}
-        return {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword}
+        return {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro, limpaCadastro}
 }

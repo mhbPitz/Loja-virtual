@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import useRegister from "../hooks/useRegister";
 
 export default function OptionRegister ( {setSelectPerfil, selectPerfil} ) {
-    const {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword} = useRegister();
+    const {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro, limpaCadastro} = useRegister();
     return(
         <>
         <button type="button" id="buttonCadastroVoltar" onClick={() => setSelectPerfil(0)}>X</button>
@@ -17,7 +17,7 @@ export default function OptionRegister ( {setSelectPerfil, selectPerfil} ) {
         <input type="password" className="inputCadastro"id="senhaHtmlCadastro" placeholder="Mínimo 11 caracteres" value={password} onChange={(inputPassword) => {setPassword(inputPassword.target.value)}}></input>
         <p className="h5Cadastro">Repetir senha</p>
         <input type="password" className="inputCadastro" id="senhaRepetidaHtmlCadastro" placeholder="Repita a senha" value={repeatedPassword} onChange={(inputRepeatedPassword) => {setRepeatedPassword(inputRepeatedPassword.target.value)}}></input>
-        <button type="button" id="buttonHtmlCadastroContinuar" onClick=''>Continuar</button>
+        <button type="button" id="buttonHtmlCadastroContinuar" onClick={() => {gravarCadastro()}}>Continuar</button>
         </>
     )
 }
