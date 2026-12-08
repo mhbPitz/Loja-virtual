@@ -10,6 +10,7 @@ export default function useLogin() {
     const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
     const {selectPerfil, setSelectPerfil} = PageMain()
     const resetProfile = () => setSelectPerfil(0)
+	let toLog
 
 
     function verificarLogin(){
@@ -22,7 +23,7 @@ export default function useLogin() {
 	}
 	for(let i = 0; i < usuariosJsLista.length; i++){
 		if(usuariosJsLista[i].email == emailInputLogin && usuariosJsLista[i].senha == senhaInputLogin){
-        let toLog = { estaLogado: true, emailUsuario: usuariosJsLista[i].email, nomeUsuario: usuariosJsLista[i].nome, senhaUsuario: usuariosJsLista[i].senha }
+        toLog = { estaLogado: true, emailUsuario: usuariosJsLista[i].email, nomeUsuario: usuariosJsLista[i].nome, senhaUsuario: usuariosJsLista[i].senha }
 		setLogado(toLog)
         localStorage.setItem('logado', JSON.stringify(toLog))
 		alert(`Bem vindo ${usuariosJsLista[i].nome}!`)
@@ -44,5 +45,10 @@ export default function useLogin() {
 	setLoginSenha('')
 }
 
-return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha }
+function resetarUsuario(){
+	toLog = {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''}
+	setLogado(toLog)
+}
+
+return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario }
 }

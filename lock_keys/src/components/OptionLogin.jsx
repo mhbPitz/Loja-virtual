@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import useLogin from "../hooks/useLogin";
 
 export default function OptionLogin( {setSelectPerfil, selectPerfil} ) {
-    const { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha } = useLogin()
+    const { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario } = useLogin()
     return(
          <>
         <button type="button" id="buttonHtmlLoginVoltar" onClick={() => setSelectPerfil(0)}>X</button>
@@ -12,6 +12,7 @@ export default function OptionLogin( {setSelectPerfil, selectPerfil} ) {
         <p id="loginH5Senha">Senha</p>
         <input type="password" id="senhaLoginInput" placeholder="Digite sua senha" value={loginSenha} onChange={(inputSenha) => {setLoginSenha(inputSenha.target.value)}}></input>
         <button type="button" id="buttonHtmlLoginContinuar" onClick={() => verificarLogin()}>Continuar</button>
+        <button type="button" id="buttonHtmlLoginContinuar" onClick={() => resetarUsuario()}>Sair da conta</button>
         </>
     )
 }
