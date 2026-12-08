@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom'
 import PageMain from "../pages/PageMain";
 
 export default function useLogin() {
@@ -10,10 +11,15 @@ export default function useLogin() {
     const {selectPerfil, setSelectPerfil} = PageMain()
     const resetProfile = () => setSelectPerfil(0)
 
+
     function verificarLogin(){
 	let emailInputLogin = loginEmail
 	let senhaInputLogin = loginSenha
 	let usuariosJsLista = JSON.parse(localStorage.getItem('usuariosLS')) || []
+	if(logado) {
+		alert(`Você já está logado.`)
+		return
+	}
 	for(let i = 0; i < usuariosJsLista.length; i++){
 		if(usuariosJsLista[i].email == emailInputLogin && usuariosJsLista[i].senha == senhaInputLogin){
         let toLog = { estaLogado: true, emailUsuario: usuariosJsLista[i].email, nomeUsuario: usuariosJsLista[i].nome, senhaUsuario: usuariosJsLista[i].senha }
@@ -23,16 +29,20 @@ export default function useLogin() {
 		resetProfile()
 	}
 }
-	if(logado) {
-		alert(`Olá ${usuariosJsLista[i].nome} bem vindo!`)
-	} else if(emailInputLogin != 'adm' && senhaInputLogin != '123'){
+	
+	if (emailInputLogin == 'adm' && senhaInputLogin == '123') {
+			const nav = useNavigate()
+			const goToAdmin = () => {
+				nav('/admin')
+				goToAdmin()
+			}
+			//futuramente implementação de página ADM
+		} else {
 		alert('Houve algum erro de digitação ou sua conta não foi cadastrada.')
 	}
-	if(emailInputLogin == 'adm' && senhaInputLogin == '123') {
-		buttonJsAdministrador2()
-	}
-	document.getElementById('emailHtmlLogin').value = ''
-	document.getElementById('senhaLoginInput').value = ''
+	setLoginEmail('')
+	setLoginSenha('')
 }
-return {verificarLogin}
+
+return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha }
 }

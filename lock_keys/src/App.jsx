@@ -9,6 +9,7 @@ import ShowCart from './components/ShowCart.jsx';
 import { BrowserRouter, Routes, Route, useNavigate, Link } from 'react-router-dom';
 import PageCart from './pages/PageCart.jsx';
 import PageMain from './pages/PageMain.jsx'
+import PageAdmin from './pages/PageAdmin.jsx'
 
 function App() {
   const [count, setCount] = useState(0);
@@ -30,6 +31,7 @@ function App() {
     <Routes>
       <Route path="/cart" element={<PageCart />} />
       <Route path='/' element={<PageMain />} />
+      <Route path='/admin' element={<PageAdmin />} />
     </Routes>
     </BrowserRouter>
     </>
