@@ -13,6 +13,7 @@ import PageAdmin from './pages/PageAdmin.jsx'
 
 function App() {
   const [count, setCount] = useState(0);
+  const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
   
   
   const [loading, setLoading] = useState(false);

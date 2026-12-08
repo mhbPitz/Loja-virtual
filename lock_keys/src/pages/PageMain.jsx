@@ -8,9 +8,10 @@ import InputSearch from '../components/InputSearch.jsx';
 import OptionUser from '../components/OptionUser.jsx';
 import OptionLogin from '../components/OptionLogin.jsx';
 import OptionRegister from '../components/OptionRegister.jsx';
+import useProfile from '../hooks/useProfile.jsx'
 
 export default function PageMain() {
-    const [selectPerfil, setSelectPerfil] = useState(null)
+    const { selectPerfil, setSelectPerfil, logado, setLogado } = useProfile()
     return (
         <>
         <header>

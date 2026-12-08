@@ -1,23 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom'
-import PageMain from "../pages/PageMain";
+import useProfile from "./useProfile";
 
 export default function useLogin() {
     //As variáveis que recebem o valor dos inputs
     const [loginEmail, setLoginEmail] = useState('')
     const [loginSenha, setLoginSenha] = useState('')
 
-    const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
-    const {selectPerfil, setSelectPerfil} = PageMain()
+    
+    const {selectPerfil, setSelectPerfil, logado, setLogado} = useProfile()
     const resetProfile = () => setSelectPerfil(0)
 	let toLog
+	const nav = useNavigate()
+			const goToAdmin = () => {
+				nav('/admin')
+			}
 
 
     function verificarLogin(){
 	let emailInputLogin = loginEmail
 	let senhaInputLogin = loginSenha
 	let usuariosJsLista = JSON.parse(localStorage.getItem('usuariosLS')) || []
-	if(logado) {
+	if(logado.estaLogado) {
 		alert(`Você já está logado.`)
 		return
 	}
@@ -28,18 +32,17 @@ export default function useLogin() {
         localStorage.setItem('logado', JSON.stringify(toLog))
 		alert(`Bem vindo ${usuariosJsLista[i].nome}!`)
 		resetProfile()
+		return
 	}
 }
 	
 	if (emailInputLogin == 'adm' && senhaInputLogin == '123') {
-			const nav = useNavigate()
-			const goToAdmin = () => {
-				nav('/admin')
 				goToAdmin()
-			}
+			return
 			//futuramente implementação de página ADM
 		} else {
 		alert('Houve algum erro de digitação ou sua conta não foi cadastrada.')
+		return
 	}
 	setLoginEmail('')
 	setLoginSenha('')
@@ -47,7 +50,9 @@ export default function useLogin() {
 
 function resetarUsuario(){
 	toLog = {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''}
+	localStorage.setItem('logado', JSON.stringify(toLog))
 	setLogado(toLog)
+	return
 }
 
 return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario }
