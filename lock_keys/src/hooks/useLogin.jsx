@@ -1,21 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom'
-import useProfile from "./useProfile";
 
-export default function useLogin() {
+export default function useLogin(setSelectPerfil, selectPerfil, logado, setLogado) {
     //As variáveis que recebem o valor dos inputs
     const [loginEmail, setLoginEmail] = useState('')
     const [loginSenha, setLoginSenha] = useState('')
-
-    
-    const {selectPerfil, setSelectPerfil, logado, setLogado} = useProfile()
-    const resetProfile = () => setSelectPerfil(0)
 	let toLog
 	const nav = useNavigate()
 			const goToAdmin = () => {
 				nav('/admin')
 			}
-
 
     function verificarLogin(){
 	let emailInputLogin = loginEmail
@@ -31,7 +25,7 @@ export default function useLogin() {
 		setLogado(toLog)
         localStorage.setItem('logado', JSON.stringify(toLog))
 		alert(`Bem vindo ${usuariosJsLista[i].nome}!`)
-		resetProfile()
+		setSelectPerfil(0)
 		return
 	}
 }

@@ -42,7 +42,12 @@ export default function PageMain() {
       {selectPerfil == 1 ? (
         <OptionRegister setSelectPerfil={setSelectPerfil} selectPerfil={selectPerfil} />
       ) : selectPerfil == 2 ? (
-       <OptionLogin setSelectPerfil={setSelectPerfil} selectPerfil={selectPerfil} />
+       <OptionLogin
+    setSelectPerfil={setSelectPerfil}
+    selectPerfil={selectPerfil}
+    logado={logado}
+    setLogado={setLogado}
+/>
       )
        : (
         <OptionUser />

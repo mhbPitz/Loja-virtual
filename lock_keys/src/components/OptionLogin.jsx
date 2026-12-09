@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
 import useLogin from "../hooks/useLogin";
 
-export default function OptionLogin( {setSelectPerfil, selectPerfil} ) {
-    const { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario } = useLogin()
+export default function OptionLogin({ setSelectPerfil, selectPerfil, logado, setLogado }) {
+    const {
+        verificarLogin,
+        loginEmail, setLoginEmail,
+        loginSenha, setLoginSenha,
+        resetarUsuario
+    } = useLogin(setSelectPerfil, selectPerfil, logado, setLogado);
     return(
          <>
         <button type="button" id="buttonHtmlLoginVoltar" onClick={() => setSelectPerfil(0)}>X</button>
