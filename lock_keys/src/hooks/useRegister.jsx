@@ -1,15 +1,11 @@
 import React, { useState, useEffect } from "react";
 
-export default function useRegister() {
+export default function useRegister(setSelectPerfil) {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
     const [password, setPassword] = useState('');
     const [repeatedPassword, setRepeatedPassword] = useState('');
-
-	useEffect(() => {
-		
-	}, [])
     
 	
 		function gravarCadastro(){
@@ -32,7 +28,7 @@ export default function useRegister() {
 				}
 
 			//Valida o email para identificação do cliente
-			let emailJs = email.toLowerCase()
+			let emailJs = email.trim().toLowerCase()
 			if(emailJs.length > 10
 				&& emailJs.endsWith('@gmail.com')
 				&& !/[^a-zA-Z0-9@#$%!_.=+-]+/g.test(emailJs)) {
@@ -60,7 +56,7 @@ export default function useRegister() {
 
 				} else {
 					alert('Ocorreu um erro de digitação na sua senha.')
-					setPhone('')
+					setPassword('')
 					return
 				}
 
@@ -81,13 +77,15 @@ export default function useRegister() {
 				senha: senhaJs
 			}
 			
-
 			let usuariosJsLista = JSON.parse(localStorage.getItem('usuariosLS')) || []
-			if(!usuariosJsLista.some(usuariosJsLista => usuariosJsLista.email === conjuntoInformacoes.email)) {
+			const teste = usuariosJsLista.some(usuariosJsLista => usuariosJsLista.email === conjuntoInformacoes.email)
+			if(!teste && usuariosJsLista.email != '') {
 				usuariosJsLista.push(conjuntoInformacoes)
 				localStorage.setItem('usuariosLS', JSON.stringify(usuariosJsLista))
-				nomeTemporario = nomeJs
-				alert(`Bem vindo ${nome}!`)
+				nomeJsTemporario = nomeJs
+				alert(`Bem vindo ${nomeJs}!`)
+				setSelectPerfil(0)
+				
 			} else {
 				alert(`Esse usuário já existe no sistema`)
 			}
