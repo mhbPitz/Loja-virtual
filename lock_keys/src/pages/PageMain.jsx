@@ -9,9 +9,13 @@ import OptionUser from '../components/OptionUser.jsx';
 import OptionLogin from '../components/OptionLogin.jsx';
 import OptionRegister from '../components/OptionRegister.jsx';
 import useProfile from '../hooks/useProfile.jsx'
+import useGenre from '../hooks/useGenre.jsx'
+import usePrice from '../hooks/usePrice.jsx'
 
 export default function PageMain() {
     const { selectPerfil, setSelectPerfil, logado, setLogado } = useProfile()
+    const { selectGenre, setSelectGenre, stringGenre} = useGenre()
+    const { selectPrice, setSelectPrice, stringPrice, setStringPrice } = usePrice()
     return (
         <>
         <header>
@@ -50,7 +54,7 @@ export default function PageMain() {
 />
       )
        : (
-        <OptionUser />
+        <OptionUser stringGenre={stringGenre} stringPrice={stringPrice} />
       )
       
     }
