@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import ShowCart from '../components/ShowCart.jsx';
-import ShowGames from '../components/ShowGames.jsx';
+// import ShowGames from '../components/ShowGames.jsx';
 import SelectProfile from '../components/SelectProfile.jsx'
 import SelectGenre from '../components/SelectGenre.jsx';
 import SelectPrice from '../components/SelectPrice.jsx';
@@ -14,8 +14,10 @@ import usePrice from '../hooks/usePrice.jsx'
 
 export default function PageMain() {
     const { selectPerfil, setSelectPerfil, logado, setLogado } = useProfile()
-    const { selectGenre, setSelectGenre, stringGenre} = useGenre()
+    // const { selectGenre, setSelectGenre, stringGenre, setStringGenre } = useGenre()
     const { selectPrice, setSelectPrice, stringPrice, setStringPrice } = usePrice()
+    const [stringGenre, setStringGenre] = useState("Filtrar Gênero");
+    console.log('Gênero', stringGenre)
     return (
         <>
         <header>
@@ -28,7 +30,7 @@ export default function PageMain() {
 
       <nav>
         {/* FILTRAR O GÊNERO DOS JOGOS */}
-        <SelectGenre />
+        <SelectGenre stringGenre={stringGenre} setStringGenre={setStringGenre} />
 
         {/* FILTRAR O PREÇO DOS JOGOS */}
         <SelectPrice />

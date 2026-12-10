@@ -49,5 +49,5 @@ function resetarUsuario(){
 	return
 }
 
-return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario,  }
+return { verificarLogin, loginEmail, setLoginEmail, loginSenha, setLoginSenha, resetarUsuario }
 }

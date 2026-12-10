@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 import SelectGenre from '../components/SelectGenre';
 
-export default function useSteamAPI( { stringGenre, stringPrice } ) {
+export default function useSteamAPI( {stringGenre, stringPrice } ) {
 
   const [arrayJogos, setArrayJogos] = useState(JSON.parse(localStorage.getItem('arrayJogosLC')) || [
   { id: 108600, nome: "Project Zomboid", tipo: "Sobrevivência", preco: 60.00, quantidade: 3 },
@@ -51,12 +51,10 @@ if(!alreadyIncluded) {
 const createCard = () => {
   const cards = []
   for(let i = arrayJogos.length - 1; i >= 0; i--){
-    let numberPrice
-    if(stringPrice == 'Até R$100') {numberPrice = 100}
-    if(stringPrice == 'Até R$50') {numberPrice = 50}
-    if(stringPrice == 'Até R$30') {numberPrice = 30}
+
     const isInsideGenre = arrayJogos[i].tipo == stringGenre 
-    const isInsidePrice = arrayJogos[i].preco <= numberPrice
+    const isInsidePrice = arrayJogos[i].preco <= stringPrice
+    if(isInsideGenre && isInsidePrice) {
     const putCards = () => {
       cards.push(
         <div key={arrayJogos[i].id} id={arrayJogos[i].id}>
@@ -64,19 +62,13 @@ const createCard = () => {
     <p>{arrayJogos[i].preco.toFixed(2)}</p>
     <img src={`https://steamcdn-a.akamaihd.net/steam/apps/${arrayJogos[i].id}/header.jpg`} alt={`banner of the game ${arrayJogos[i].nome}`} />
     <button type='button' onClick={() => addToCart(arrayJogos[i])}>Adicionar ao carrinho</button>
+    {/* <p>{stringPrice}</p>
+    <p>{stringGenre}</p> */}
     </div>
     )
-    
   }
-  if(isInsideGenre && isInsidePrice) {
-    putCards()
-  } else if (isInsideGenre && stringPrice == 'Filtrar por preço') {
-    putCards()
-  } else if (isInsidePrice && SelectGenre == 'Filtrar Gênero') {
-    putCards()
-  } else {
-    putCards()
-  }
+}
+
   }
   return cards
 }
