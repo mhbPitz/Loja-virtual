@@ -33,6 +33,8 @@ export default function useCart() {
   const completePurchase = () => {
     setCopiaCart([]);
     localStorage.setItem('cart', JSON.stringify([]));
+    alert('Obrigado pela compra, já estamos clonando seu cartão... :)')
+    nav('/')
   };
 
   return { goToCart, createCart, totalPrice, completePurchase };
