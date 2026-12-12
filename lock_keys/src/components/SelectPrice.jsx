@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
 import usePrice from "../hooks/usePrice";
 import useSteamAPI from "../hooks/useSteamAPI";
-import useGenre from '../hooks/useGenre.jsx'
 
 
-export default function SelectPrice() {
-    const { stringPrice, setStringPrice } = usePrice()
-    const { stringGenre } = useGenre()
+export default function SelectPrice( {stringGenre} ) {
+    const { stringPrice, setStringPrice } = usePrice() 
     return (
         <>
         <select name="" id="" value={stringPrice} onChange={(e) => setStringPrice(Number(e.target.value))}>

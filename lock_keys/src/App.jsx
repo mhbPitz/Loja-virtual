@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 // import viteLogo from './assets/vite.svg'
 import './App.css'
 import axios from 'axios'
-import ShowGames from './components/ShowGames.jsx';
+import OptionUser from './components/OptionUser.jsx';
 import ShowCart from './components/ShowCart.jsx';
 import { BrowserRouter, Routes, Route, useNavigate, Link } from 'react-router-dom';
 import PageCart from './pages/PageCart.jsx';

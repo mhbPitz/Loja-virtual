@@ -4,7 +4,7 @@ export default function SelectProfile({selectPerfil, setSelectPerfil}) {
 
     return (
         <>
-        <select name="" value={'0'} onChange={(e) => setSelectPerfil(e.target.value)}>
+        <select value={selectPerfil} onChange={(e) => setSelectPerfil(e.target.value)}>
           <option value="0">nome_usuario</option>
           <option value="1">cadastro</option>
           <option value="2">login</option>

@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from "react";
-import ShowGames from "./ShowGames";
-import ShowCart from "./ShowCart";
+import React, {useState, useEffect} from 'react'
+import useSteamAPI from '../hooks/useSteamAPI.jsx'
 
-export default function OptionUser( { stringGenre, stringPrice }) {
+export default function OptionUser( { arrayJogos, setArrayJogos, stringGenre, stringPrice } ) {
+const {createCard, addToCart} = useSteamAPI(arrayJogos, setArrayJogos, stringPrice, stringGenre)
     return (
         <>
-        <ShowGames stringGenre={stringGenre} stringPrice={stringPrice} />
-        <ShowCart />
+        <div id='show_games'>
+            {createCard()}
+        </div>
         </>
     )
 }
