@@ -1,22 +1,18 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import ShowCart from '../components/ShowCart.jsx';
 import OptionUser from '../components/OptionUser.jsx';
 import SelectProfile from '../components/SelectProfile.jsx'
-import SelectGenre from '../components/SelectGenre.jsx';
-import SelectPrice from '../components/SelectPrice.jsx';
+// import SelectGenre from '../components/SelectGenre.jsx';
+// import SelectPrice from '../components/SelectPrice.jsx';
 import InputSearch from '../components/InputSearch.jsx';
 import OptionLogin from '../components/OptionLogin.jsx';
 import OptionRegister from '../components/OptionRegister.jsx';
-import usePrice from '../hooks/usePrice.jsx'
-import safeParse from '../hooks/useSafeParse.jsx';
 
 
 export default function PageMain() {
     const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
     const [selectPerfil, setSelectPerfil] = useState(0)
-    // const { selectGenre, setSelectGenre, stringGenre, setStringGenre } = useGenre()
-    const { selectPrice, setSelectPrice, stringPrice, setStringPrice } = usePrice()
-    const [stringGenre, setStringGenre] = useState("Filtrar Gênero");
+    // const [stringGenre, setStringGenre] = useState("Filtrar Gênero");
 const [arrayJogos, setArrayJogos] = useState(() => {
   const listaInicial = JSON.parse(localStorage.getItem('arrayJogosLC')) || [
     { id: 108600, nome: "Project Zomboid", tipo: "Sobrevivência", preco: 60.00, quantidade: 3 },
@@ -54,11 +50,11 @@ const [arrayJogos, setArrayJogos] = useState(() => {
   localStorage.setItem('arrayJogosLC', JSON.stringify(listaInicial));
   return listaInicial;
 });
-    const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
+// const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
 
     useEffect(() => {localStorage.setItem('arrayJogosLC', JSON.stringify(arrayJogos))}, [arrayJogos])
 
-    console.log('Gênero', stringGenre)
+    // console.log('Gênero', stringGenre)
     return (
         <>
         <header>
@@ -89,7 +85,7 @@ const [arrayJogos, setArrayJogos] = useState(() => {
       {
         
       selectPerfil == 1 ? (
-        <OptionRegister setSelectPerfil={setSelectPerfil} selectPerfil={selectPerfil} />
+        <OptionRegister setSelectPerfil={setSelectPerfil} />
       ) : selectPerfil == 2 ? (
        <OptionLogin
     setSelectPerfil={setSelectPerfil}
@@ -99,7 +95,9 @@ const [arrayJogos, setArrayJogos] = useState(() => {
 />
       )
        : (
-        <OptionUser arrayJogos={arrayJogos} setArrayJogos={setArrayJogos} stringGenre={stringGenre} stringPrice={stringPrice} />
+        <OptionUser arrayJogos={arrayJogos} setArrayJogos={setArrayJogos} 
+        // stringGenre={stringGenre} stringPrice={stringPrice} 
+        />
         
         
       )

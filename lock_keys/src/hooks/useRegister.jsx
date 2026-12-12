@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function useRegister(setSelectPerfil) {
     const [name, setName] = useState('');
@@ -18,10 +18,8 @@ export default function useRegister(setSelectPerfil) {
 					nomeJsTemporario2.push(nomeJsTemporario[i])
 			}
 			nomeJs = nomeJsTemporario2.join(' ')
-			if(nomeJs.length < 50 && nomeJs.length > 10
-				&& !/[^a-zA-ZçÇÁáã\s]+/g.test(nomeJs)){
-
-				} else {
+			if(!nomeJs.length < 50 && nomeJs.length > 10
+				&& !/[^a-zA-ZçÇÁáã\s]+/g.test(nomeJs)) {
 					alert('Ocorreu um erro de digitação no seu nome.')
 					setName('')
 					return
@@ -29,11 +27,9 @@ export default function useRegister(setSelectPerfil) {
 
 			//Valida o email para identificação do cliente
 			let emailJs = email.trim().toLowerCase()
-			if(emailJs.length > 10
+			if(!emailJs.length > 10
 				&& emailJs.endsWith('@gmail.com')
 				&& !/[^a-zA-Z0-9@#$%!_.=+-]+/g.test(emailJs)) {
-
-				} else {
 					alert('Ocorreu um erro de digitação no seu email.')
 					setEmail('')
 					return
@@ -41,10 +37,8 @@ export default function useRegister(setSelectPerfil) {
 
 			//Telefone para contato
 			let telefoneJs = phone.replaceAll(/[\s()-]+/g, "")
-			if(telefoneJs.length == 11
+			if(!telefoneJs.length == 11
 				&& !/[^0-9]+/g.test(telefoneJs)){
-					
-				} else {
 					alert('Ocorreu um erro de digitação no seu telefone.')
 					setPhone('')
 					return
@@ -52,9 +46,7 @@ export default function useRegister(setSelectPerfil) {
 
 				//Primeira ocorrência de senha
 			let senhaJs = password
-			if(senhaJs.length >= 11){
-
-				} else {
+			if(!senhaJs.length >= 11){
 					alert('Ocorreu um erro de digitação na sua senha.')
 					setPassword('')
 					return
@@ -62,9 +54,7 @@ export default function useRegister(setSelectPerfil) {
 
 				//A repetição da mesma senha no sistema é necessária para a criação da conta, pois garante que o usuário não digite ela errado na criação da conta e não consiga acessar ela depois
 				let senhaRepetidaJs = repeatedPassword
-				if(senhaJs == senhaRepetidaJs){
-
-				} else {
+				if(!senhaJs == senhaRepetidaJs){
 					alert('As senhas não coincidem.')
 					setRepeatedPassword('')
 					return
@@ -82,10 +72,8 @@ export default function useRegister(setSelectPerfil) {
 			if(!teste && usuariosJsLista.email != '') {
 				usuariosJsLista.push(conjuntoInformacoes)
 				localStorage.setItem('usuariosLS', JSON.stringify(usuariosJsLista))
-				nomeJsTemporario = nomeJs
 				alert(`Bem vindo ${nomeJs}!`)
 				setSelectPerfil(0)
-				
 			} else {
 				alert(`Esse usuário já existe no sistema`)
 			}
@@ -98,5 +86,5 @@ export default function useRegister(setSelectPerfil) {
 			setPassword('')
 			setRepeatedPassword('')
 		}
-        return {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro, limpaCadastro}
+        return {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro}
 }

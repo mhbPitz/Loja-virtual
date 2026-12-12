@@ -1,6 +1,3 @@
-import React, { useState, useEffect } from "react";
-import useSteamAPI from "../hooks/useSteamAPI.jsx";
-
 export default function SelectGenre({stringGenre, setStringGenre}) {
  
   // const [stringGenre, setStringGenre] = useState('')

@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import useLogin from "../hooks/useLogin";
 
 export default function OptionLogin({ setSelectPerfil, selectPerfil, logado, setLogado }) {

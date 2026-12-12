@@ -1,7 +1,4 @@
-import React, { useState, useEffect } from "react";
 import usePrice from "../hooks/usePrice";
-import useSteamAPI from "../hooks/useSteamAPI";
-
 
 export default function SelectPrice( {stringGenre} ) {
     const { stringPrice, setStringPrice } = usePrice() 

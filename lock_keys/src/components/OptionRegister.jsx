@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
 import useRegister from "../hooks/useRegister";
 
-export default function OptionRegister ( {setSelectPerfil, selectPerfil} ) {
-    const {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro, limpaCadastro} = useRegister(setSelectPerfil);
+export default function OptionRegister ( {setSelectPerfil} ) {
+    const {name, setName, email, setEmail, phone, setPhone, password, setPassword, repeatedPassword, setRepeatedPassword, gravarCadastro} = useRegister(setSelectPerfil);
     return(
         <>
         <button type="button" id="buttonCadastroVoltar" onClick={() => setSelectPerfil(0)}>X</button>

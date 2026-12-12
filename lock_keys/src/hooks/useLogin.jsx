@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from 'react-router-dom'
 
 export default function useLogin(setSelectPerfil, selectPerfil, logado, setLogado) {
     //As variáveis que recebem o valor dos inputs
     const [loginEmail, setLoginEmail] = useState('')
     const [loginSenha, setLoginSenha] = useState('')
-	let toLog
 	const nav = useNavigate()
 			const goToAdmin = () => {
 				nav('/admin')
@@ -21,7 +20,7 @@ export default function useLogin(setSelectPerfil, selectPerfil, logado, setLogad
 	}
 	for(let i = 0; i < usuariosJsLista.length; i++){
 		if(usuariosJsLista[i].email == emailInputLogin && usuariosJsLista[i].senha == senhaInputLogin){
-        toLog = { estaLogado: true, emailUsuario: usuariosJsLista[i].email, nomeUsuario: usuariosJsLista[i].nome, senhaUsuario: usuariosJsLista[i].senha }
+        const toLog = { estaLogado: true, emailUsuario: usuariosJsLista[i].email, nomeUsuario: usuariosJsLista[i].nome, senhaUsuario: usuariosJsLista[i].senha }
 		setLogado(toLog)
         localStorage.setItem('logado', JSON.stringify(toLog))
 		alert(`Bem vindo ${usuariosJsLista[i].nome}!`)
@@ -38,12 +37,10 @@ export default function useLogin(setSelectPerfil, selectPerfil, logado, setLogad
 		alert('Houve algum erro de digitação ou sua conta não foi cadastrada.')
 		return
 	}
-	setLoginEmail('')
-	setLoginSenha('')
 }
 
 function resetarUsuario(){
-	toLog = {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''}
+	const toLog = {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''}
 	localStorage.setItem('logado', JSON.stringify(toLog))
 	setLogado(toLog)
 	return

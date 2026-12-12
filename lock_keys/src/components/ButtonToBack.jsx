@@ -1,6 +1,3 @@
-import useState from 'react'
-import PageMain from '../pages/PageMain'
-
 export default function ButtonToBack({setSelectPerfil}) {
     return(
         <>
