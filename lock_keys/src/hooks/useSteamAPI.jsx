@@ -1,18 +1,20 @@
+import { useNavigate } from 'react-router-dom'
 export default function useSteamAPI(
   // { arrayJogos, setArrayJogos, stringGenre, stringPrice}
    ) {
 
   const copiaArrayJogos = JSON.parse(localStorage.getItem('arrayJogosLC'))
-  const copiaCart = JSON.parse(localStorage.getItem('cart'))
-  
+ const nav = useNavigate()  
 
 const addToCart = (game) => {
+const copiaCart = JSON.parse(localStorage.getItem('cart') || '[]')
 const alreadyIncluded = copiaCart.some((item) => item.id === game.id);
 if(!alreadyIncluded) {
   const updatedCart = [...copiaCart, game]
   localStorage.setItem('cart', JSON.stringify(updatedCart))
 } else {
-  return (alert(`O jogo já foi adicionado ao carrinho`))
+(alert(`O jogo já foi adicionado ao carrinho`))
+nav('/')
 }
 }
 
