@@ -63,7 +63,7 @@ const [arrayJogos, setArrayJogos] = useState(() => {
 
 
       {/* GERENCIAR PERFIL DO USUÁRIO */}
-      <SelectProfile selectPerfil={selectPerfil} setSelectPerfil={setSelectPerfil} />
+      {/* <SelectProfile selectPerfil={selectPerfil} setSelectPerfil={setSelectPerfil} /> */}
 
       <nav>
         {/* FILTRAR O GÊNERO DOS JOGOS */}

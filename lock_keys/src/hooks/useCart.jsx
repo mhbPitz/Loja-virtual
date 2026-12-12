@@ -31,10 +31,15 @@ export default function useCart() {
   };
 
   const completePurchase = () => {
-    setCopiaCart([]);
-    localStorage.setItem('cart', JSON.stringify([]));
-    alert('Obrigado pela compra, já estamos clonando seu cartão... :)')
-    nav('/')
+    if(copiaCart.length > 0){
+      setCopiaCart([]);
+      localStorage.setItem('cart', JSON.stringify([]));
+      alert('Obrigado pela compra, logo iremos clonar seu cartão... :)')
+      nav('/')
+    } else {
+      alert('Por favor, selecione algum produto da loja para prosseguir')
+      nav('/')
+    }
   };
 
   return { goToCart, createCart, totalPrice, completePurchase };

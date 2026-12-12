@@ -8,7 +8,7 @@ const {createCard} = useSteamAPI(arrayJogos, setArrayJogos
 )
     return (
         <>
-        <div id='show_games'>
+        <div className='show_games'>
             {createCard()}
         </div>
         </>

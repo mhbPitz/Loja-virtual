@@ -7,10 +7,19 @@ export default function PageCart() {
     const nav = useNavigate()
     return (
         <>
-        <button onClick={() => {nav("/")}}>X</button>
-            {createCart()}
-            <p>Total: {totalPrice.toFixed(2)}</p>
-            <button type='button' onClick={() => {completePurchase()}}>Realizar compra</button>
+        <div className="cart_wrapper">
+  <button className="close-btn" onClick={() => { nav("/") }}>X</button>
+  
+  <div className="show_games cart_page">
+    {createCart()}
+    <div className="cart_summary">
+      <p className="total_price">Total: {totalPrice.toFixed(2)}</p>
+      <button type="button" className="checkout_btn" onClick={() => { completePurchase() }}>
+        Realizar compra
+      </button>
+    </div>
+  </div>
+</div>
 
         </>
     )

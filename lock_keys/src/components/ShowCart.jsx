@@ -4,7 +4,7 @@ export default function ShowCart() {
 const { goToCart } = useCart()
     return (
         <>
-        <button type='button' onClick={goToCart}>Carrinho</button>
+        <button type='button' onClick={goToCart} id='button_cart'>Carrinho</button>
         </>
     )
 }
