@@ -6,6 +6,7 @@ export default function useCart() {
     () => JSON.parse(localStorage.getItem('cart')) || []
   );
 
+  //faz a soma dos preços de todos os objetos do carrinho pra renderizar na página como Valor Total
   const totalPrice = copiaCart.reduce((sum, item) => sum + item.preco, 0);
 
   const nav = useNavigate();
@@ -32,9 +33,10 @@ export default function useCart() {
 
   const completePurchase = () => {
     if(copiaCart.length > 0){
+      //o carrinho precisa esvaziar pra pessoa entender que já concluiu a compra
       setCopiaCart([]);
       localStorage.setItem('cart', JSON.stringify([]));
-      alert('Obrigado pela compra, logo iremos clonar seu cartão... :)')
+      alert('Obrigado pela compra! \n\n\nClonando cartão... isso pode levar alguns segundos.')
       nav('/')
     } else {
       alert('Por favor, selecione algum produto da loja para prosseguir')

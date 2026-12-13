@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import ShowCart from '../components/ShowCart.jsx';
 import OptionUser from '../components/OptionUser.jsx';
-import SelectProfile from '../components/SelectProfile.jsx'
 // import SelectGenre from '../components/SelectGenre.jsx';
 // import SelectPrice from '../components/SelectPrice.jsx';
 import InputSearch from '../components/InputSearch.jsx';
@@ -10,10 +9,16 @@ import OptionRegister from '../components/OptionRegister.jsx';
 
 
 export default function PageMain() {
-    const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
+    // logado será usado quando o site for portado pra receber login e cadastro, por enquanto está desativado
+    // const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
+    
+    //selectPerfil é a variável que transiciona entre a renderização da vitrine quando (0), cadastro quando (1) e login quando(2)
     const [selectPerfil, setSelectPerfil] = useState(0)
-    // const [stringGenre, setStringGenre] = useState("Filtrar Gênero");
+
+    //searchGame é a variávell do input de pesquisar jogos
     const [searchGame, setSearchGame] = useState(JSON.parse(localStorage.getItem('searchInput')) || '')
+
+    //arrayJogos contém o array original de jogos, que não é renderizado, mas funciona como um backup
   const [arrayJogos, setArrayJogos] = useState(() => {
   const listaInicial = JSON.parse(localStorage.getItem('arrayJogosLC')) || [
     { id: 108600, nome: "Project Zomboid", tipo: "Sobrevivência", preco: 60.00, quantidade: 3 },
@@ -47,11 +52,11 @@ export default function PageMain() {
     { id: 427520, nome: "Factorio", tipo: "Construção", preco: 100.00, quantidade: 1 },
     { id: 892970, nome: "Valheim", tipo: "Construção", preco: 40.00, quantidade: 5 }
   ];
-
   localStorage.setItem('arrayJogosLC', JSON.stringify(listaInicial));
   return listaInicial;
 });
 
+  //arrayJogosFiltrado é o array que originalmente recebe o valor de arrayJogos, mas toda vez que um filtro é aplicado(atualmente o único filtro é o input de pesquisa) ele muda seus objetos de acordo, e renderiza na tela
   const [arrayJogosFiltrado, setArrayJogosFiltrado] = useState(() => {
     if(!searchGame == '') {
       const filtro = arrayJogos.filter(jogo => jogo.nome.toLowerCase().includes(searchGame))
@@ -64,10 +69,9 @@ export default function PageMain() {
       localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(listaInicialFiltrada));
       return listaInicialFiltrada;
     }
-    
 });
-// const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
 
+    //toda vez que o input de pesquisa altera seu valor, o useEffect modifica o valor do array que renderiza a vitrine
     useEffect(() => {
       localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(arrayJogosFiltrado))
        if(!searchGame == '') {
@@ -79,25 +83,23 @@ export default function PageMain() {
     }
     }, [arrayJogosFiltrado, searchGame])
 
-    // console.log('Gênero', stringGenre)
     return (
         <>
         <header>
       {/* TITULO */}
       <h1>Lock Keys</h1>
 
-
-      {/* GERENCIAR PERFIL DO USUÁRIO */}
+      {/* GERENCIAR PERFIL DO USUÁRIO - Implementação futura*/}
       {/* <SelectProfile selectPerfil={selectPerfil} setSelectPerfil={setSelectPerfil} /> */}
 
       <nav>
-        {/* FILTRAR O GÊNERO DOS JOGOS */}
+        {/* FILTRAR O GÊNERO DOS JOGOS - Implementação futura*/}
         {/* <SelectGenre stringGenre={stringGenre} setStringGenre={setStringGenre} /> */}
 
-        {/* FILTRAR O PREÇO DOS JOGOS */}
+        {/* FILTRAR O PREÇO DOS JOGOS - Implementação futura*/}
         {/* <SelectPrice /> */}
 
-        {/* BARRA DE PESQUISA */}
+        {/* BARRA DE PESQUISA - Precisa receber a variável useState do Input pra atualizar o valor dele através do próprio input dentro do component */}
         <InputSearch searchGame={searchGame} setSearchGame={setSearchGame} />
         
         {/* BOTÃO DE CARRINHO */}
@@ -108,16 +110,16 @@ export default function PageMain() {
     
     <section>
       {
-        
+        //selectPerfil está aqui para uma futura implementação de novas funções, como login 'OptionLogin' / cadastro 'OptionRegister', atualmente só retorna a vitrine 'OptionUser'
       selectPerfil == 1 ? (
         <OptionRegister setSelectPerfil={setSelectPerfil} />
       ) : selectPerfil == 2 ? (
        <OptionLogin
-    setSelectPerfil={setSelectPerfil}
-    selectPerfil={selectPerfil}
-    logado={logado}
-    setLogado={setLogado}
-/>
+        setSelectPerfil={setSelectPerfil}
+        selectPerfil={selectPerfil}
+        // logado={logado}
+        // setLogado={setLogado}
+      />
       )
        : (
         <OptionUser arrayJogosFiltrado={arrayJogosFiltrado} setArrayJogosFiltrado={setArrayJogosFiltrado} 
