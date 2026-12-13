@@ -1,1 +1,1 @@
-Eu estou adaptando o código pra React, algumas coisas ainda não estão funcionando
+Uma loja virtual de chaves da steam, programada em React e JavaScript
