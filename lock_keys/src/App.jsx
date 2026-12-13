@@ -22,6 +22,8 @@ function App() {
       <Route path='/admin' element={<PageAdmin />} />
     </Routes>
     </BrowserRouter>
+
+    
     </>
   )
 }

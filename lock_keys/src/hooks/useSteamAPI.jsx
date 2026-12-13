@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom'
 export default function useSteamAPI(
-  // { arrayJogos, setArrayJogos, stringGenre, stringPrice}
+  // { arrayJogos, setArrayJogosFiltrado, stringGenre, stringPrice}
    ) {
 
-  const copiaArrayJogos = JSON.parse(localStorage.getItem('arrayJogosLC'))
+  const copiaArrayJogosFiltrado = JSON.parse(localStorage.getItem('arrayJogosFiltradoLC'))
  const nav = useNavigate()  
 
 const addToCart = (game) => {
@@ -20,14 +20,14 @@ nav('/')
 
 const createCard = () => {
   const cards = []
-  for(let i = copiaArrayJogos.length - 1; i >= 0; i--){
+  for(let i = copiaArrayJogosFiltrado.length - 1; i >= 0; i--){
     // if(isInsideGenre && isInsidePrice) {
         cards.push(
-          <div key={copiaArrayJogos[i].id} id={copiaArrayJogos[i].id}>
-    <h3>{copiaArrayJogos[i].nome}</h3>
-    <p>{copiaArrayJogos[i].preco.toFixed(2)}</p>
-    <img src={`https://steamcdn-a.akamaihd.net/steam/apps/${copiaArrayJogos[i].id}/header.jpg`} alt={`banner of the game ${copiaArrayJogos[i].nome}`} />
-    <button type='button' onClick={() => addToCart(copiaArrayJogos[i])}>Adicionar ao carrinho</button>
+          <div key={copiaArrayJogosFiltrado[i].id} id={copiaArrayJogosFiltrado[i].id}>
+    <h3>{copiaArrayJogosFiltrado[i].nome}</h3>
+    <p>{copiaArrayJogosFiltrado[i].preco.toFixed(2)}</p>
+    <img src={`https://steamcdn-a.akamaihd.net/steam/apps/${copiaArrayJogosFiltrado[i].id}/header.jpg`} alt={`banner of the game ${copiaArrayJogosFiltrado[i].nome}`} />
+    <button type='button' onClick={() => addToCart(copiaArrayJogosFiltrado[i])}>Adicionar ao carrinho</button>
     </div>
     )
 // }

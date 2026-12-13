@@ -1,3 +1,8 @@
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
 body {
   color: #d3d7e7;
   background-color: #221831;
@@ -253,6 +258,9 @@ body, html {
 
 /* 2. Make the header span the full top width */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   width: 100%;
   background-color: #222e49; /* Example dark background */
   color: #ffffff;

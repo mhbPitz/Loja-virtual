@@ -13,7 +13,8 @@ export default function PageMain() {
     const [logado, setLogado] = useState(JSON.parse(localStorage.getItem('logado')) || {estaLogado: false, emailUsuario: '', nomeUsuario: '', senhaUsuario: ''})
     const [selectPerfil, setSelectPerfil] = useState(0)
     // const [stringGenre, setStringGenre] = useState("Filtrar Gênero");
-const [arrayJogos, setArrayJogos] = useState(() => {
+    const [searchGame, setSearchGame] = useState(JSON.parse(localStorage.getItem('searchInput')) || '')
+  const [arrayJogos, setArrayJogos] = useState(() => {
   const listaInicial = JSON.parse(localStorage.getItem('arrayJogosLC')) || [
     { id: 108600, nome: "Project Zomboid", tipo: "Sobrevivência", preco: 60.00, quantidade: 3 },
     { id: 264710, nome: "Subnautica", tipo: "Sobrevivência", preco: 89.00, quantidade: 1 },
@@ -50,9 +51,33 @@ const [arrayJogos, setArrayJogos] = useState(() => {
   localStorage.setItem('arrayJogosLC', JSON.stringify(listaInicial));
   return listaInicial;
 });
+
+  const [arrayJogosFiltrado, setArrayJogosFiltrado] = useState(() => {
+    if(!searchGame == '') {
+      const filtro = arrayJogos.filter(jogo => jogo.nome.toLowerCase().includes(searchGame))
+      const listaInicialFiltrada = filtro
+      localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(listaInicialFiltrada));
+      return listaInicialFiltrada;
+    } else {
+      const filtro = arrayJogos
+      const listaInicialFiltrada = filtro
+      localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(listaInicialFiltrada));
+      return listaInicialFiltrada;
+    }
+    
+});
 // const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
 
-    useEffect(() => {localStorage.setItem('arrayJogosLC', JSON.stringify(arrayJogos))}, [arrayJogos])
+    useEffect(() => {
+      localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(arrayJogosFiltrado))
+       if(!searchGame == '') {
+      const filtro = arrayJogos.filter(jogo => jogo.nome.toLowerCase().includes(searchGame))
+      const listaInicialFiltrada = filtro
+      localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(listaInicialFiltrada));
+    } else {
+      localStorage.setItem('arrayJogosFiltradoLC', JSON.stringify(arrayJogos));
+    }
+    }, [arrayJogosFiltrado, searchGame])
 
     // console.log('Gênero', stringGenre)
     return (
@@ -73,7 +98,7 @@ const [arrayJogos, setArrayJogos] = useState(() => {
         {/* <SelectPrice /> */}
 
         {/* BARRA DE PESQUISA */}
-        <InputSearch />
+        <InputSearch searchGame={searchGame} setSearchGame={setSearchGame} />
         
         {/* BOTÃO DE CARRINHO */}
         <ShowCart />
@@ -95,7 +120,7 @@ const [arrayJogos, setArrayJogos] = useState(() => {
 />
       )
        : (
-        <OptionUser arrayJogos={arrayJogos} setArrayJogos={setArrayJogos} 
+        <OptionUser arrayJogosFiltrado={arrayJogosFiltrado} setArrayJogosFiltrado={setArrayJogosFiltrado} 
         // stringGenre={stringGenre} stringPrice={stringPrice} 
         />
         

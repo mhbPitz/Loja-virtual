@@ -1,9 +1,9 @@
 import useSteamAPI from '../hooks/useSteamAPI.jsx'
 
-export default function OptionUser( { arrayJogos, setArrayJogos, 
+export default function OptionUser( { arrayJogosFiltrado, setArrayJogosFiltrado, 
     // stringGenre, stringPrice 
 } ) {
-const {createCard} = useSteamAPI(arrayJogos, setArrayJogos
+const {createCard} = useSteamAPI(arrayJogosFiltrado, setArrayJogosFiltrado
     // , stringPrice, stringGenre
 )
     return (
