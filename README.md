@@ -12,7 +12,7 @@ Site de ecommerce programado para simular compras de chaves da Steam, da busca d
 * Carrinho de compras
 * Cadastro e login com localStorage
 * Página de checkout
-* Painel administrativo para cadastro de novos produtos *(em desenvolvimento)*
+* PWA
 
 ---
 
